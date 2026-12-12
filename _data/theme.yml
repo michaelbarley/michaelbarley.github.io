@@ -1,78 +1,80 @@
 # ============================================================
-# Theme Configuration — Apple-inspired
-# Clean whites, subtle grays, blue accent
-# Generous whitespace, large radii, minimal visual noise
+# Theme Configuration — Technical Manual
+# Matches the "Technical Manual" / Radio Observatory theme in
+# github.com/michaelbarley/dotfiles-v2 (kitty gruvbox.conf,
+# nvim colors/gruvbox.lua, firefox/radio-observatory):
+# dark ink on ivory, petrol-blue accent, Atkinson Hyperlegible.
 # ============================================================
 
 # --- Backgrounds -------------------------------------------
 colors:
-  bg: "#ffffff"                  # Page background
-  bg_subtle: "#f5f5f7"          # Alternate sections
-  bg_muted: "#f5f5f7"           # Tags, code, chips
-  border: "#d2d2d7"             # Borders, dividers
+  bg: "#f3f1e9"                  # Ivory (kitty background, nvim bg)
+  bg_subtle: "#ebe8df"          # nvim panel
+  bg_muted: "#e7e4da"           # nvim line/bar, kitty color7
+  border: "#80898a"             # Firefox toolbar separator
 
 # --- Text (dark to light) ----------------------------------
-  text_bright: "#1d1d1f"        # Headings, strongest emphasis
-  text: "#1d1d1f"               # Primary body text
-  text_secondary: "#424245"     # Descriptions, secondary
-  text_soft: "#6e6e73"          # Code blocks, subtle
-  text_light: "#86868b"         # Muted, tertiary
+  text_bright: "#23282b"        # Ink (kitty foreground)
+  text: "#23282b"               # Ink
+  text_secondary: "#444c50"     # nvim muted, kitty color8
+  text_soft: "#444c50"          # nvim muted
+  text_light: "#767f80"         # nvim edge
 
-# --- Accent (Apple blue) -----------------------------------
-  accent: "#0071e3"             # Links, buttons, borders
-  accent_hover: "#0077ED"       # Hover state
+# --- Accent (petrol blue) ----------------------------------
+  accent: "#174c68"             # kitty cursor/url, nvim accent
+  accent_hover: "#11394e"       # Firefox selected tab
 
-# --- Dark sections (nav, hero, footer) ----------------------
+# --- Nav, hero, footer ---------------------------------------
 dark:
-  bg: "#fbfbfd"                 # Nav & hero background
-  border: "#d2d2d7"             # Borders in dark areas
-  overlay_faint: "rgba(0, 0, 0, 0.02)"
-  overlay_subtle: "rgba(0, 0, 0, 0.04)"
-  overlay_light: "rgba(0, 0, 0, 0.06)"
-  overlay_medium: "rgba(0, 0, 0, 0.08)"
+  bg: "#e7e4da"                 # Firefox frame / kitty tab bar
+  border: "#80898a"
+  overlay_faint: "rgba(35, 40, 43, 0.02)"
+  overlay_subtle: "rgba(35, 40, 43, 0.04)"
+  overlay_light: "rgba(35, 40, 43, 0.06)"
+  overlay_medium: "rgba(35, 40, 43, 0.08)"
 
 # --- Selection ---------------------------------------------
 selection:
-  bg: "rgba(0, 113, 227, 0.15)"
+  bg: "#ecc28a"                 # Firefox Reader View selection highlight
 
 # --- Accent line -------------------------------------------
 gradients:
-  start: "#0071e3"
-  mid: "#0071e3"
-  end: "#0071e3"
+  start: "#174c68"
+  mid: "#174c68"
+  end: "#174c68"
 
 # --- Hero --------------------------------------------------
 hero:
-  glow_primary: "rgba(0, 113, 227, 0.04)"
-  glow_secondary: "rgba(0, 113, 227, 0.02)"
-  label_color: "#0071e3"
-  name_color: "#1d1d1f"
-  stat_color: "#1d1d1f"
-  primary_link_border: "#d2d2d7"
+  glow_primary: "rgba(23, 76, 104, 0.04)"
+  glow_secondary: "rgba(23, 76, 104, 0.02)"
+  label_color: "#174c68"
+  name_color: "#23282b"
+  stat_color: "#23282b"
+  primary_link_border: "#80898a"
 
 # --- Hover / interaction tints ------------------------------
 interactions:
-  accent_tint: "rgba(0, 113, 227, 0.06)"
-  accent_tint_strong: "rgba(0, 113, 227, 0.10)"
-  accent_border: "rgba(0, 113, 227, 0.3)"
+  accent_tint: "#dce6e7"        # nvim selected/search, kitty inactive border
+  accent_tint_strong: "#d0deda" # Firefox button hover
+  accent_border: "#a6bfbe"      # Firefox button active
   accent_glow_sm: "0 0 0 transparent"
   accent_glow_md: "0 0 0 transparent"
-  contact_primary_bg: "rgba(0, 113, 227, 0.04)"
+  contact_primary_bg: "#e3ecec" # Firefox focused field
 
-# --- Category colours ---------------------------------------
+# --- Category colours (terminal ANSI palette) ---------------
 categories:
-  streaming: "#FF3B30"           # Red
-  batch: "#FF9500"               # Orange
-  lakehouse: "#34C759"           # Green
-  quality: "#AF52DE"             # Purple
-  devops: "#007AFF"              # Blue
+  streaming: "#752f40"           # Red (color1)
+  batch: "#743c24"               # Amber (color3)
+  lakehouse: "#315540"           # Green (color2)
+  quality: "#633e69"             # Purple (color5)
+  devops: "#174c68"              # Blue (color4)
 
 category_glows:
-  streaming: "0 2px 8px rgba(255, 59, 48, 0.10)"
-  batch: "0 2px 8px rgba(255, 149, 0, 0.10)"
-  lakehouse: "0 2px 8px rgba(52, 199, 89, 0.10)"
-  quality: "0 2px 8px rgba(175, 82, 222, 0.10)"
-  devops: "0 2px 8px rgba(0, 122, 255, 0.10)"
+  streaming: "0 2px 8px rgba(117, 47, 64, 0.12)"
+  batch: "0 2px 8px rgba(116, 60, 36, 0.12)"
+  lakehouse: "0 2px 8px rgba(49, 85, 64, 0.12)"
+  quality: "0 2px 8px rgba(99, 62, 105, 0.12)"
+  devops: "0 2px 8px rgba(23, 76, 104, 0.12)"
 
 # --- Layout ------------------------------------------------
 layout:
@@ -80,10 +82,10 @@ layout:
 
 # --- Shadows -----------------------------------------------
 shadows:
-  sm: "0 1px 3px rgba(0, 0, 0, 0.04)"
-  md: "0 4px 12px rgba(0, 0, 0, 0.06)"
-  lg: "0 8px 24px rgba(0, 0, 0, 0.08)"
-  glow: "0 4px 12px rgba(0, 0, 0, 0.06)"
+  sm: "0 1px 3px rgba(35, 40, 43, 0.05)"
+  md: "0 4px 12px rgba(35, 40, 43, 0.07)"
+  lg: "0 8px 24px rgba(35, 40, 43, 0.09)"
+  glow: "0 4px 12px rgba(35, 40, 43, 0.07)"
 
 # --- Transitions -------------------------------------------
 transitions:

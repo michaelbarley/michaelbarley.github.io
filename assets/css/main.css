@@ -1,3 +1,26 @@
+/* Fonts: Atkinson Hyperlegible, self-hosted (SIL OFL, see assets/fonts/OFL.txt) */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/AtkinsonHyperlegibleNext-wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/AtkinsonHyperlegibleNext-Italic-wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("../fonts/AtkinsonHyperlegibleMono-wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Reset */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -28,7 +51,12 @@ html { scroll-behavior: smooth; }
 
 ::selection {
   background: var(--selection-bg);
-  color: inherit;
+  color: var(--text);
+}
+
+code, pre, kbd, samp {
+  font-family: "Atkinson Hyperlegible Mono", "DejaVu Sans Mono", monospace;
+  font-variant-ligatures: none;
 }
 
 :focus-visible {
@@ -37,13 +65,12 @@ html { scroll-behavior: smooth; }
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Atkinson Hyperlegible Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: var(--text);
   background: var(--bg);
   line-height: 1.47059;
   font-size: 17px;
-  letter-spacing: -0.022em;
+  letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -60,11 +87,11 @@ h1, h2, h3 {
   line-height: 1.08;
   margin-bottom: 0.5em;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
 }
 h1 { font-size: 2.5rem; }
 h2 { font-size: 1.5rem; }
-h3 { font-size: 1.1rem; letter-spacing: -0.02em; }
+h3 { font-size: 1.1rem; letter-spacing: -0.01em; }
 
 p, ul, ol { margin-bottom: 0.75em; }
 ul, ol { padding-left: 1.25em; }
@@ -84,10 +111,10 @@ main.container {
 
 /* ========== Nav ========== */
 .site-nav {
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(231, 228, 218, 0.92);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 0.5px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -131,7 +158,7 @@ main.container {
 /* ========== Footer ========== */
 .site-footer {
   background: var(--bg-subtle);
-  border-top: 0.5px solid rgba(0, 0, 0, 0.08);
+  border-top: 0.5px solid var(--border);
   padding: 2rem 0 1.5rem;
   color: var(--text-light);
   font-size: 0.82rem;
@@ -148,7 +175,7 @@ main.container {
   align-items: flex-start;
   gap: 2rem;
   padding-bottom: 1.25rem;
-  border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 0.5px solid var(--border);
 }
 
 .footer-brand { display: flex; flex-direction: column; gap: 0.15rem; }
@@ -176,14 +203,14 @@ main.container {
   left: 1rem;
   padding: 0.5rem 1rem;
   background: var(--accent);
-  color: #fff;
+  color: var(--bg);
   border-radius: 0 0 var(--radius) var(--radius);
   font-size: 0.82rem;
   font-weight: 500;
   z-index: 200;
   transition: top 0.2s ease;
 }
-.skip-to-content:focus { top: 0; color: #fff; }
+.skip-to-content:focus { top: 0; color: var(--bg); }
 
 /* ========== Homepage Hero ========== */
 .hero-banner {
@@ -212,7 +239,7 @@ main.container {
 .hero-banner h1 {
   font-size: 4.5rem;
   font-weight: 700;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.01em;
   line-height: 1.05;
   color: var(--text);
   margin-bottom: 0.35em;
@@ -256,16 +283,16 @@ main.container {
   transition: all var(--transition);
 }
 .hero-links a:hover {
-  background: rgba(0, 113, 227, 0.06);
+  background: var(--accent-tint);
 }
 
 .hero-link--primary {
   background: var(--accent) !important;
-  color: #fff !important;
+  color: var(--bg) !important;
 }
 .hero-link--primary:hover {
   background: var(--accent-hover) !important;
-  color: #fff !important;
+  color: var(--bg) !important;
 }
 
 /* ========== Stats ========== */
@@ -296,7 +323,7 @@ main.container {
 .stat-number {
   font-size: 2.5rem;
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
 .stat-label {
@@ -315,7 +342,7 @@ main.container {
 .home-section > h2 {
   font-size: 2.25rem;
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
   margin-bottom: 0.5em;
   text-align: center;
 }
@@ -332,7 +359,7 @@ main.container {
 .section-header h2 {
   font-size: 2.25rem;
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
   margin-bottom: 0;
 }
 .section-header h2::after { display: none; }
@@ -390,7 +417,7 @@ main.container {
   font-size: 1.15rem;
   font-weight: 600;
   color: var(--text);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   margin-bottom: 1.25rem;
 }
 .category-group h2::after { display: none; }
@@ -464,7 +491,7 @@ main.container {
   transition: background var(--transition), color var(--transition);
 }
 .project-card:hover .tech-stack li {
-  background: rgba(0, 113, 227, 0.06);
+  background: var(--accent-tint);
   color: var(--accent);
 }
 
@@ -492,12 +519,12 @@ main.container {
   transition: all var(--transition);
 }
 .filter-tag:hover {
-  background: rgba(0, 113, 227, 0.06);
+  background: var(--accent-tint);
   color: var(--accent);
 }
 .filter-tag.active {
   background: var(--accent);
-  color: #fff;
+  color: var(--bg);
 }
 
 /* ========== Writing Cards (homepage) ========== */
@@ -630,7 +657,7 @@ main.container {
 .blog-card-link h2 {
   font-size: 1.4rem;
   margin-bottom: 0.4em;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   transition: color var(--transition);
 }
 .blog-card-link:hover h2 { color: var(--accent); }
@@ -658,7 +685,7 @@ main.container {
   transition: background var(--transition), color var(--transition);
 }
 .blog-card:hover .blog-tag {
-  background: rgba(0, 113, 227, 0.06);
+  background: var(--accent-tint);
   color: var(--accent);
 }
 
@@ -686,7 +713,7 @@ main.container {
   font-size: 3rem;
   font-weight: 700;
   color: var(--text);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
   margin-bottom: 0.3em;
   animation: fadeInUp 0.6s ease both;
 }
@@ -728,7 +755,7 @@ main.container.has-page-hero {
 
 .post-header h1 {
   font-size: 2.75rem;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
   margin-bottom: 0.4em;
 }
 
@@ -751,7 +778,7 @@ main.container.has-page-hero {
 }
 
 .post-body {
-  border-top: 0.5px solid rgba(0, 0, 0, 0.08);
+  border-top: 0.5px solid var(--border);
   padding-top: 3rem;
   max-width: 720px;
   margin: 0 auto;
@@ -766,7 +793,7 @@ main.container.has-page-hero {
 .post h2 {
   margin-top: 3rem;
   padding-top: 2rem;
-  border-top: 0.5px solid rgba(0, 0, 0, 0.08);
+  border-top: 0.5px solid var(--border);
 }
 
 .post p {
@@ -812,7 +839,7 @@ main.container.has-page-hero {
   gap: 1rem;
   margin-top: 4rem;
   padding-top: 2rem;
-  border-top: 0.5px solid rgba(0, 0, 0, 0.08);
+  border-top: 0.5px solid var(--border);
   max-width: 720px;
   margin-left: auto;
   margin-right: auto;
@@ -893,7 +920,7 @@ main.container.has-page-hero {
 }
 .post-list li {
   padding: 0.85rem 0;
-  border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 0.5px solid var(--border);
   display: flex;
   align-items: baseline;
   gap: 1.25rem;
@@ -968,7 +995,7 @@ main.container.has-page-hero {
 .about-section h2 {
   font-size: 1.75rem;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   margin-bottom: 0.75em;
 }
 .about-section h2::after { display: none; }
@@ -1019,7 +1046,7 @@ main.container.has-page-hero {
 .about-contact h2 {
   font-size: 1.75rem;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   margin-bottom: 0.5em;
 }
 .about-contact h2::after { display: none; }
@@ -1053,23 +1080,23 @@ main.container.has-page-hero {
   transition: all var(--transition);
 }
 .contact-link:hover {
-  background: rgba(0, 113, 227, 0.06);
+  background: var(--accent-tint);
   color: var(--accent);
 }
 .contact-link--primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--bg);
 }
 .contact-link--primary:hover {
   background: var(--accent-hover);
-  color: #fff;
+  color: var(--bg);
 }
 
 /* ========== CV Page ========== */
 .cv-header {
   margin-bottom: 3rem;
   padding-bottom: 2rem;
-  border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 0.5px solid var(--border);
 }
 .cv-header h1 { font-size: 2.5rem; margin-bottom: 0.3em; }
 .cv-header-top {
@@ -1086,7 +1113,7 @@ main.container.has-page-hero {
   border: none;
   border-radius: 980px;
   background: var(--accent);
-  color: #fff;
+  color: var(--bg);
   font-size: 0.85rem;
   font-weight: 400;
   white-space: nowrap;
@@ -1094,7 +1121,7 @@ main.container.has-page-hero {
 }
 .cv-download:hover {
   background: var(--accent-hover);
-  color: #fff;
+  color: var(--bg);
 }
 
 .cv-contact {
@@ -1114,11 +1141,11 @@ main.container.has-page-hero {
 .cv-section h2 {
   font-size: 1.15rem;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: var(--text);
   margin-bottom: 1.25rem;
   padding-bottom: 0.75rem;
-  border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 0.5px solid var(--border);
 }
 .cv-section > p {
   color: var(--text-secondary);
@@ -1168,7 +1195,7 @@ main.container.has-page-hero {
   font-size: 7rem;
   font-weight: 700;
   color: var(--text);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
   margin-bottom: 0.1em;
   line-height: 1;
 }
@@ -1197,7 +1224,7 @@ main.container.has-page-hero {
   transition: all var(--transition);
 }
 .four-oh-four-links a:hover {
-  background: rgba(0, 113, 227, 0.06);
+  background: var(--accent-tint);
 }
 
 /* Legacy section support (non-homepage) */
@@ -1206,7 +1233,7 @@ main.container.has-page-hero {
   font-size: 1.35rem;
   margin-bottom: 1.25rem;
   padding-bottom: 0.5rem;
-  border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 0.5px solid var(--border);
   display: inline-block;
 }
 .section .view-all { margin-top: 1.25rem; font-weight: 400; }
